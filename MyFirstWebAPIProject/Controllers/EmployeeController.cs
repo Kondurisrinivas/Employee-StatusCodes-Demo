@@ -78,7 +78,53 @@ namespace MyFirstWebAPIProject.Controllers
             return Accepted(LocUri,empdata);
         }
 
-        [HttpGet("{Id}")]
+        [HttpPost]
+        public IActionResult CreateEmployeeAcceptAtAction()
+        {
+            var EmpData = new
+            {
+                EmpId = 3,
+                Name = "Jokul",
+                Age = 14,
+                City = "Hyd",
+                Department = "Devops",
+                salary = 600000
+            };
+
+            return AcceptedAtAction("GetCuurrntStatusofEmployeeWithLocation" , "Employee" ,new {Id=3},EmpData);
+        }
+
+        [HttpPost]
+        public IActionResult CreateEmployeeAcceptAtRouteWithDataAndLocation()
+        {
+            var EmpData = new
+            {
+                EmpId = 4,
+                Name = "Sriram",
+                Age = 34,
+                City = "Hyd",
+                Department = "Devops",
+                salary = 60000000
+            };
+            return AcceptedAtRoute(new {Action= "GetCuurrntStatusofEmployeeWithLocation", Controller="Employee" , Id=4,},EmpData);
+        }
+
+        [HttpPost]
+        public IActionResult CreateEmployeeAcceptAtRouteWithRouteName()
+        {
+            var EmpData = new
+            {
+                EmpId = 5,
+                Name = "Akash",
+                Age = 24,
+                City = "Hyd",
+                Department = "Trainee",
+                salary = 6000
+            };
+            return AcceptedAtRoute("GetStatus" , new { Id = 4 },EmpData);
+        }
+
+        [HttpGet("{Id}", Name = "GetStatus")]
         public IActionResult GetCuurrntStatusofEmployeeWithLocation(int Id)
         {
             var status = new { status = "Resigned" };
