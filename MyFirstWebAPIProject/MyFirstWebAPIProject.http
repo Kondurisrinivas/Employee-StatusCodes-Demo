@@ -1,0 +1,19 @@
+@MyFirstWebAPIProject_HostAddress = http://localhost:5203
+@contentType = application/json
+
+### Get all employees
+GET {{MyFirstWebAPIProject_HostAddress}}/api/Employee/GetAllEmployees
+Accept: application/json
+
+###
+
+### Get employee by ID
+GET {{MyFirstWebAPIProject_HostAddress}}/api/Employee/GetEmployeeById/1
+Accept: application/json
+
+###
+
+### Post employee details
+POST {{MyFirstWebAPIProject_HostAddress}}/api/Employee/PostEmployeeDetails
+Content-Type: {{contentType}}
+Accept: application/json
