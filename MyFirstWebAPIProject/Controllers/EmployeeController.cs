@@ -135,5 +135,18 @@ namespace MyFirstWebAPIProject.Controllers
         {
             await Task.Delay(TimeSpan.FromSeconds(2));
         }
+
+
+        [HttpGet("old-route")]
+        public IActionResult GetFromOldRoute()
+        {
+            string newUrl = Url.Action("GetFromNewRoute", "Employee");
+            return RedirectPermanent(newUrl);
+        }
+        [HttpGet("new-route")]
+        public IActionResult GetFromNewRoute()
+        {
+            return Ok("This is the new location for the resource.");
+        }
     }
 }
